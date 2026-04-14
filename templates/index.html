@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:,">
+  <title>Binance 共同代币分析</title>
+
+    <style>
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            background: #f3f6fb;
+            margin: 0;
+            padding: 24px;
+            color: #1f2937;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 30px;
+        }
+
+        .subtitle {
+            color: #6b7280;
+            margin-bottom: 20px;
+        }
+
+        .topbar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 16px 18px;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+        }
+
+        .label {
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+
+        .value {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .toolbar input,
+        .toolbar select {
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 10px;
+            font-size: 14px;
+            background: #fff;
+        }
+
+        .table-wrap {
+            background: #fff;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 14px;
+            border-bottom: 1px solid #eef2f7;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f8fbff;
+        }
+
+        .green {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        .red {
+            color: #dc2626;
+            font-weight: bold;
+        }
+
+        .muted {
+            color: #6b7280;
+        }
+
+        .symbol {
+            font-weight: bold;
+            color: #111827;
+        }
+
+        .empty {
+            padding: 24px;
+            text-align: center;
+            color: #6b7280;
+        }
+
+        @media (max-width: 900px) {
+            body {
+                padding: 14px;
+            }
+
+            th, td {
+                font-size: 12px;
+                padding: 10px 8px;
+            }
+
+            .value {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ROG 币种监控台</h1>
+
+        <div class="subtitle">实时监控共同代币，自动刷新，支持搜索和筛选</div>
+
+
+        <div class="topbar">
+            <div class="card">
+                <div class="label">状态</div>
+                <div class="value" id="status">加载中...</div>
+            </div>
+            <div class="card">
+                <div class="label">当前数量</div>
+                <div class="value" id="count">0</div>
+            </div>
+            <div class="card">
+                <div class="label">更新时间</div>
+                <div class="value" id="updatedAt" style="font-size:16px;">-</div>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <input id="searchInput" type="text" placeholder="搜索 Symbol 或 Name">
+            <select id="filterSelect">
+                <option value="all">全部</option>
+                <option value="gainers">只看上涨</option>
+                <option value="losers">只看下跌</option>
+            </select>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>排名</th>
+                        <th>Symbol</th>
+                        <th>Name</th>
+                        <th>价格</th>
+                        <th>24h 涨跌</th>
+                        <th>24h 交易量</th>
+                        <th>市值</th>
+                        <th>链</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr>
+                        <td colspan="8" class="empty">正在加载数据...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
